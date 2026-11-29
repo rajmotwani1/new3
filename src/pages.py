@@ -305,8 +305,9 @@ def fii_options_page():
                 "Net Stock Calls": daily_row["Net Stock Calls"],
                 "Net Stock Puts": daily_row["Net Stock Puts"],
             })
-    history_df = pd.DataFrame(history_rows).dropna(subset=["Date"])
+    history_df = pd.DataFrame(history_rows)
     if not history_df.empty:
+        history_df = history_df.dropna(subset=["Date"])
         st.subheader(f"Session-wise participant trend — {chosen_type}")
         trend_cols = st.columns([1, 2])
         participant_choice = trend_cols[0].selectbox(
@@ -345,7 +346,7 @@ def fii_options_page():
         delta = cur[numeric].subtract(prev[numeric], fill_value=0)
         delta.insert(0, "Participant", delta.index)
         st.dataframe(delta.reset_index(drop=True), use_container_width=True, hide_index=True)
-        st.caption("Current selected report minus previous selected report. OI is an EOD position snapshot; volume is contracts traded during the session.")
+        st.caption("Current selected report minus previous selected report. Open Interest is an end-of-day outstanding-position snapshot; Trading Volume is the number of contracts traded during that session.")
 
     st.download_button(
         "Download parsed positioning CSV",
