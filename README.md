@@ -31,3 +31,7 @@ Use Streamlit Community Cloud with repository root as the app directory and `app
 
 ## FII Options Intelligence history
 The participant report page attempts to retrieve up to 30 trading sessions (using a 75-calendar-day search window) for both Open Interest and Trading Volume. The UI lets you inspect the latest 10, 20, or 30 available sessions. NSE archive files may be missing, delayed, or blocked; the app reports the actual dates retrieved and does not fabricate missing sessions. Open Interest is the outstanding-position snapshot; Trading Volume is the contracts traded during that session.
+
+
+## FII Options Intelligence history
+The participant report page attempts to retrieve up to 30 trading sessions (using a 75-calendar-day search window) for both Open Interest and Trading Volume. The UI lets you inspect the latest 10, 20, or 30 available sessions. NSE archive files may be missing, delayed, or blocked; the app reports the actual dates retrieved and does not fabricate missing sessions. Open Interest is the outstanding-position snapshot; Trading Volume is the contracts traded during that session.
