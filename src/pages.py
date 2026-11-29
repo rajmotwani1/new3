@@ -440,6 +440,16 @@ def _load_chartmine_fii_dii_history():
                 return column
         return None
 
+    def numeric(value):
+        if pd.isna(value):
+            return pd.NA
+        # ChartMine renders values like +₹1,634 Cr; strip display text safely.
+        cleaned = "".join(
+            ch for ch in str(value).replace("−", "-").replace("–", "-")
+            if ch.isdigit() or ch in ".-"
+        )
+        return pd.to_numeric(cleaned, errors="coerce")
+
     for table in tables:
         table.columns = [
             " ".join(str(c) if not isinstance(c, tuple) else " ".join(map(str, c)) for c in [col]).strip()
@@ -469,9 +479,9 @@ def _load_chartmine_fii_dii_history():
                     rows.append({
                         "Date": parsed_date,
                         "Category": group,
-                        "Buy (₹ Cr)": pd.to_numeric(row[buy_col], errors="coerce") if buy_col else pd.NA,
-                        "Sell (₹ Cr)": pd.to_numeric(row[sell_col], errors="coerce") if sell_col else pd.NA,
-                        "Net (₹ Cr)": pd.to_numeric(row[net_col], errors="coerce"),
+                        "Buy (₹ Cr)": numeric(row[buy_col]) if buy_col else pd.NA,
+                        "Sell (₹ Cr)": numeric(row[sell_col]) if sell_col else pd.NA,
+                        "Net (₹ Cr)": numeric(row[net_col]),
                         "Source": "NSE provisional · compiled by ChartMine",
                     })
             frame = pd.DataFrame(rows).dropna(subset=["Date", "Net (₹ Cr)"])
@@ -503,7 +513,7 @@ def _load_chartmine_fii_dii_history():
                     "Category": "FII / FPI" if ("FII" in category or "FPI" in category) else "DII",
                     "Buy (₹ Cr)": pd.to_numeric(row[buy_col], errors="coerce") if buy_col else pd.NA,
                     "Sell (₹ Cr)": pd.to_numeric(row[sell_col], errors="coerce") if sell_col else pd.NA,
-                    "Net (₹ Cr)": pd.to_numeric(row[net_col], errors="coerce"),
+                    "Net (₹ Cr)": numeric(row[net_col]),
                     "Source": "NSE provisional · compiled by ChartMine",
                 })
             frame = pd.DataFrame(rows).dropna(subset=["Date", "Net (₹ Cr)"])
