@@ -29,3 +29,5 @@ date,category,buy_value_cr,sell_value_cr,net_value_cr,fetched_at_utc,source
 2026-12-22,FII/FPI,11542.58,14076.89,-2534.31,2026-12-22T20:29:19+00:00,NSE api/fiidiiTradeReact
 2026-12-23,DII,12905.22,12744.72,160.5,2026-12-23T20:06:14+00:00,NSE api/fiidiiTradeReact
 2026-12-23,FII/FPI,10367.89,10353.56,14.33,2026-12-23T20:06:14+00:00,NSE api/fiidiiTradeReact
+2026-12-24,DII,14492.91,12281.71,2211.2,2026-12-24T20:09:32+00:00,NSE api/fiidiiTradeReact
+2026-12-24,FII/FPI,7177.25,9032.4,-1855.15,2026-12-24T20:09:32+00:00,NSE api/fiidiiTradeReact
